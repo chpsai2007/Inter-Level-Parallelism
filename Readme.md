@@ -467,7 +467,5 @@ Developed as a project for studying:
 - Instruction Level Parallelism (ILP)
 - Computer Architecture Performance Analysis
 
-## Shaik Hazrath Bilal 
-## Para Arun Gopi Chandu 
-## Koilapu SivaSankaraDasu
-## students at IIT Ropar
+## CHEEMAKURTHI PURANDHAR SAI
+
