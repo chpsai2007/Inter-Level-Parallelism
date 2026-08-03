@@ -1,6 +1,5 @@
-//this is the project of bilal and arun gopi
-#include "pin.H"
 
+#include "pin.H"
 #include <iostream>
 #include <fstream>
 #include <string>
