@@ -1,4 +1,3 @@
-
 #include "pin.H"
 #include <iostream>
 #include <fstream>
@@ -7,7 +6,6 @@
 #include <map>
 #include <queue>
 #include <algorithm>
-
 using namespace std;
 
 /* ============================================================
@@ -236,11 +234,9 @@ VOID PrintInst(ADDRINT ip,
 
     traceVec.push_back(info);
 }
-
 /* ============================================================
    INSTRUMENTATION
    ============================================================ */
-
 VOID Instruction(INS ins, VOID *v)
 {
     string *disasm =
@@ -265,7 +261,6 @@ VOID Instruction(INS ins, VOID *v)
     }
 
     UINT32 maxW = INS_MaxNumWRegs(ins);
-
     for (UINT32 i = 0; i < maxW; i++)
     {
         REG w = INS_RegW(ins, i);
@@ -686,7 +681,6 @@ void ExportGraph() // to convert graph.file to graph.png //
 /* ============================================================
    ILP
    ============================================================ */
-
 void EstimateILP()
 {
     UINT64 N = traceVec.size();
@@ -804,7 +798,6 @@ void EstimateILP()
 /* ============================================================
    FINI
    ============================================================ */
-
 VOID Fini(INT32 code, VOID *v)
 {
     DetectDependencies();
@@ -825,7 +818,6 @@ VOID Fini(INT32 code, VOID *v)
 /* ============================================================
    MAIN
    ============================================================ */
-
 int main(int argc, char *argv[])
 {
     if (PIN_Init(argc, argv))
@@ -836,13 +828,9 @@ int main(int argc, char *argv[])
     }
 
     traceFile.open("full_trace.out");
-
     depFile.open("dependencies.out");
-
     ilpFile.open("ilp.out");
-
     graphFile.open("dag.dot");
-
     INS_AddInstrumentFunction(
         Instruction,
         0);
@@ -852,6 +840,5 @@ int main(int argc, char *argv[])
         0);
 
     PIN_StartProgram();
-
     return 0;
 }
